@@ -1,0 +1,235 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Latin text sits slightly tighter than Arabic */
+html[lang='en'] body {
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--navy-900);
+  text-wrap: balance;
+}
+
+html[lang='en'] h1,
+html[lang='en'] h2 {
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--blue-600);
+  text-underline-offset: 0.2em;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--navy-900);
+  color: var(--white);
+  border-radius: var(--r-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+/* Layout primitives */
+.wrap {
+  inline-size: 100%;
+  max-inline-size: calc(var(--max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.section--paper {
+  background: var(--atmo-light);
+}
+
+.section--navy {
+  background: var(--atmo-dark);
+  color: var(--white);
+}
+
+/* Eyebrow label above section titles (orange on dark, orange-ink on light) */
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--orange-ink);
+  letter-spacing: 0.01em;
+}
+
+.section--navy .eyebrow,
+[data-tone='dark'] .eyebrow {
+  color: var(--orange-400);
+}
+
+/* One-shot entrance used site-wide (useReveal sets data-in) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-up {
+    opacity: 0;
+    translate: 0 28px;
+    transition: opacity 0.9s var(--ease-out), translate 0.9s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  [data-in] .reveal-up,
+  .reveal-up[data-in] {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.section--navy h2,
+.section--navy h3 {
+  color: var(--white);
+}
+
+.lede {
+  font-size: var(--step-1);
+  color: var(--slate-600);
+  max-inline-size: var(--max-text);
+}
+
+.section--navy .lede {
+  color: rgb(255 255 255 / 0.74);
+}
+
+.h-display {
+  font-size: var(--step-5);
+  font-weight: 600;
+}
+
+.h-section {
+  font-size: var(--step-4);
+}
+
+.h-card {
+  font-size: var(--step-2);
+}
+
+.stack > * + * {
+  margin-block-start: var(--stack, var(--s-4));
+}
+
+/* Numerals: keep phone numbers and speeds as Western digits in both languages,
+   matching how they appear in the existing material (199, 100 Mbps). */
+.num {
+  font-feature-settings: 'tnum' 1;
+  unicode-bidi: isolate;
+  direction: ltr;
+  display: inline-block;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* The footer's wave rises over the end of the page: give the last section
+   room so its content is never hidden under the wave (its own background
+   continues beneath it). The homepage ends on a navy panel that blends into
+   the footer, so it is left as is. */
+#main > :last-child:not(.home) {
+  padding-block-end: calc(var(--footer-wave) + clamp(1rem, 0.5rem + 2vw, 2.5rem));
+}
+
+/* public design-preview badge (PREVIEW=1 builds only) */
+.preview-badge {
+  position: fixed;
+  z-index: 900;
+  inset-block-end: 12px;
+  inset-inline-start: 12px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--white);
+  background: rgb(6 20 51 / 0.82);
+  box-shadow: 0 0 0 1px rgb(242 145 17 / 0.5), 0 8px 20px -8px rgb(0 0 0 / 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}

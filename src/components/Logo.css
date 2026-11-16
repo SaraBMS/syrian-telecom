@@ -1,0 +1,19 @@
+.logo-img {
+  display: block;
+  inline-size: auto;
+  max-inline-size: none;
+}
+
+.logo-img--md {
+  block-size: 74px;
+}
+
+.logo-img--lg {
+  block-size: 92px;
+}
+
+@media (max-width: 600px) {
+  .logo-img--md {
+    block-size: 54px;
+  }
+}

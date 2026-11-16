@@ -1,0 +1,130 @@
+/* International rate bands: pick a band, see its price and countries */
+.fl-rates {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 960px) {
+  .fl-rates {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: start;
+  }
+}
+
+.fl-bands {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.6rem;
+}
+
+.fl-band {
+  display: grid;
+  justify-items: start;
+  gap: 0.15rem;
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: 16px;
+  font: inherit;
+  text-align: start;
+  color: var(--navy-900);
+  background: var(--white);
+  box-shadow: 0 0 0 1px rgb(11 31 77 / 0.09);
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.25s, background 0.25s, color 0.25s;
+}
+
+.fl-band:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgb(242 145 17 / 0.45), 0 12px 24px -18px rgb(11 31 77 / 0.5);
+}
+
+.fl-band[aria-selected='true'] {
+  color: var(--white);
+  background: linear-gradient(150deg, var(--blue-600), var(--navy-900));
+  box-shadow: 0 0 0 2px var(--orange-500), 0 16px 30px -18px rgb(11 31 77 / 0.7);
+}
+
+.fl-band__name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.fl-band__price {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.fl-band__unit {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.fl-panel {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: 0 0 0 1px rgb(11 31 77 / 0.08), 0 18px 40px -30px rgb(11 31 77 / 0.5);
+}
+
+.fl-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block-end: 0.8rem;
+  border-block-end: 1px solid rgb(11 31 77 / 0.08);
+}
+
+.fl-panel__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--navy-900);
+}
+
+.fl-panel__price {
+  color: var(--slate-600);
+}
+
+.fl-panel__price .num {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--orange-ink, #B4500A);
+}
+
+.fl-panel__countries {
+  font-size: 0.95rem;
+  line-height: 2;
+  color: var(--ink);
+}
+
+.fl-panel__note {
+  font-size: 0.8rem;
+  color: var(--slate-600);
+}
+
+.fl-ask {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+  font-size: 0.92rem;
+  color: var(--slate-600);
+}
+
+.fl-ask .icon {
+  flex: none;
+  color: var(--blue-600);
+}
+
+.fl-new {
+  color: var(--blue-600);
+  font-size: 1.05rem;
+}
