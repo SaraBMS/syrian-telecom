@@ -1,0 +1,345 @@
+/*
+ * Shared internal-page patterns. Page-specific styles live next to each page.
+ * Patterns:
+ *  .split        asymmetric two-column (5/7), sticky intro on desktop
+ *  .rows         editorial index rows (title + body + action), hairline separated
+ *  .form-panel   the surface every transactional form sits on
+ *  .facts        definition list for product/service facts
+ *  .tiles        bordered mosaic for short sibling items (no repeated card shadows)
+ *  .aside-help   small "other ways to do this" block beside a form
+ */
+
+.page-loading {
+  min-block-size: 100svh;
+  background: var(--navy-900);
+}
+
+/* ---------- split ---------- */
+.split {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.split__intro {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+
+@media (min-width: 1000px) {
+  .split {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--s-9);
+  }
+
+  .split--sticky .split__intro {
+    position: sticky;
+    inset-block-start: calc(var(--header-h) + var(--s-6));
+    align-self: start;
+  }
+
+  .split--even {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- rows ---------- */
+.rows {
+  border-block-start: 1px solid var(--line);
+}
+
+.rows > li {
+  display: grid;
+  gap: var(--s-2) var(--s-6);
+  padding-block: var(--s-5);
+  border-block-end: 1px solid var(--line);
+}
+
+@media (min-width: 760px) {
+  .rows > li {
+    grid-template-columns: minmax(0, 15rem) 1fr auto;
+    align-items: baseline;
+  }
+}
+
+.rows__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-1);
+  color: var(--navy-900);
+}
+
+.rows__body {
+  color: var(--slate-600);
+}
+
+.rows--dark {
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+.rows--dark > li {
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+.rows--dark .rows__title {
+  color: var(--white);
+}
+
+.rows--dark .rows__body {
+  color: rgb(255 255 255 / 0.72);
+}
+
+/* ---------- form panel ---------- */
+.form-panel {
+  display: grid;
+  gap: var(--s-5);
+  padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  border-radius: var(--r-xl);
+  background: var(--white);
+  border: 1px solid var(--mist);
+  box-shadow: var(--shadow-2);
+}
+
+.form-panel__title {
+  font-size: var(--step-3);
+}
+
+.form-panel form {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.form-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: center;
+}
+
+.form-panel__fine {
+  font-size: var(--step--1);
+  color: var(--slate-600);
+}
+
+/* Lift a form panel up over a navy page hero */
+.overlap {
+  margin-block-start: calc(var(--s-8) * -1);
+  position: relative;
+  z-index: 2;
+}
+
+/* Segmented choice (e.g. by phone / by area) */
+.segmented {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  border: 1px solid var(--mist);
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.segmented button {
+  white-space: nowrap;
+  min-block-size: 40px;
+  padding-inline: 1.1rem;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--slate-600);
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--white);
+  color: var(--navy-900);
+  box-shadow: var(--shadow-1);
+}
+
+/* Choice chips (checkbox / radio styled) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.chips legend {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--navy-900);
+  margin-block-end: var(--s-3);
+  padding: 0;
+}
+
+.chip {
+  position: relative;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  font-size: 0.95rem;
+  transition: background var(--dur-1), border-color var(--dur-1);
+}
+
+.chip input:checked + span {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: var(--white);
+}
+
+.chip input:focus-visible + span {
+  outline: 3px solid var(--orange-500);
+  outline-offset: 2px;
+}
+
+/* ---------- facts ---------- */
+.facts {
+  display: grid;
+  margin: 0;
+  border-block-start: 1px solid var(--line);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) 1fr;
+  gap: var(--s-4);
+  padding-block: var(--s-4);
+  border-block-end: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--slate-600);
+}
+
+.facts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--navy-900);
+}
+
+.facts dd.is-pending {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--slate-600);
+}
+
+/* ---------- tiles ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.tiles > * {
+  background: var(--white);
+  padding: var(--s-6) var(--s-5);
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+}
+
+.tiles a.tile {
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--dur-2);
+}
+
+.tiles a.tile:hover {
+  background: var(--blue-100);
+}
+
+.tile__icon {
+  color: var(--blue-600);
+  margin-block-end: var(--s-2);
+}
+
+.tile__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-1);
+  color: var(--navy-900);
+}
+
+.tile__body {
+  color: var(--slate-600);
+  font-size: 0.95rem;
+}
+
+/* ---------- aside help ---------- */
+.aside-help {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+}
+
+.aside-help h2,
+.aside-help h3 {
+  font-size: var(--step-1);
+}
+
+.aside-help p {
+  color: var(--slate-600);
+  font-size: 0.95rem;
+}
+
+/* ---------- result block ---------- */
+.result {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--mist);
+  background: var(--white);
+  animation: notice-in var(--dur-3) var(--ease-out);
+}
+
+.result__big {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-4);
+  color: var(--navy-900);
+  line-height: 1.1;
+}
+
+/* ---------- prose ---------- */
+.prose {
+  max-inline-size: var(--max-text);
+  display: grid;
+  gap: var(--s-4);
+  color: var(--slate-600);
+}
+
+.prose h2,
+.prose h3 {
+  margin-block-start: var(--s-4);
+}
