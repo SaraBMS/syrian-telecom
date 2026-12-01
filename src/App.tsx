@@ -22,6 +22,7 @@ const Track = lazy(() => import('./pages/Track'));
 const Centers = lazy(() => import('./pages/Centers'));
 const Faq = lazy(() => import('./pages/Faq'));
 const News = lazy(() => import('./pages/News'));
+const NewsArticle = lazy(() => import('./pages/NewsArticle'));
 const About = lazy(() => import('./pages/About'));
 const Account = lazy(() => import('./pages/Account'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -59,6 +60,7 @@ export const router = createBrowserRouter([
       { path: 'support/centers', element: page(<Centers />) },
       { path: 'support/faq', element: page(<Faq />) },
       { path: 'news', element: page(<News />) },
+      { path: 'news/:id', element: page(<NewsArticle />) },
       { path: 'about', element: page(<About />) },
       { path: 'account', element: page(<Account />) },
       { path: '*', element: page(<NotFound />) },

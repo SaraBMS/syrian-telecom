@@ -118,6 +118,17 @@ export const news: NewsItem[] = [
   },
 ];
 
+/**
+ * Items whose full official text is in src/content/official (from
+ * syriantelecom.com.sy), so they get their own article page at /news/:id.
+ * The others (tenders, vacant ports) have no published body and keep
+ * linking straight to where the customer acts on them.
+ */
+export const newsWithArticle = new Set(['area-codes', 'intl-call-rates', 'e-payment', 'bill-dates', 'fibernet-locations', 'line-100', 'adsl-options', 'press']);
+
+/** Where a news card leads: its article when there is one, otherwise the page to act on it. */
+export const newsHref = (n: NewsItem) => (newsWithArticle.has(n.id) ? `/news/${n.id}` : n.to);
+
 export const newsKinds: Record<NewsItem['kind'], T> = {
   news: { ar: 'خبر', en: 'News' },
   announcement: { ar: 'إعلان', en: 'Announcement' },
