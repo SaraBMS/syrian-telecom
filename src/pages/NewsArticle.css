@@ -1,0 +1,316 @@
+/* News article (/news/:id): the official text in a readable column, the
+   item's photograph on top, an action button, and more news beside it. */
+
+.na-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-family: var(--font-display);
+  color: rgb(255 255 255 / 0.85);
+}
+
+.na-meta__kind {
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--r-pill);
+  background: var(--orange-500);
+  color: var(--navy-950);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.na {
+  background: var(--atmo-light);
+}
+
+.na__grid {
+  display: grid;
+  gap: clamp(2rem, 1rem + 3vw, 4rem);
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .na__grid {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+}
+
+.na__article {
+  min-inline-size: 0;
+  margin-block-start: calc(clamp(4.5rem, 3rem + 5vw, 7rem) * -0.55);
+  padding: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+  border-radius: var(--r-xl);
+  background: var(--white);
+  box-shadow: var(--shadow-3);
+}
+
+.na__figure {
+  margin: 0 0 clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 8;
+  background: var(--navy-950);
+}
+
+.na__figure img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.na__body {
+  max-inline-size: 46rem;
+  color: var(--ink);
+}
+
+.na__p {
+  margin-block: 0 1.1rem;
+  font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.15rem);
+  line-height: 1.85;
+}
+
+.na__note {
+  margin-block: 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--slate-600);
+}
+
+.na__h {
+  margin-block: 1.75rem 0.85rem;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+/* tables: codes, dates, rates */
+.na__table-wrap {
+  margin-block: 0.25rem 1.5rem;
+  overflow-x: auto;
+  border-radius: var(--r-lg);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.na__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.na__table th,
+.na__table td {
+  padding: 0.85rem 1.1rem;
+  text-align: start;
+  border-block-end: 1px solid var(--line);
+}
+
+.na__table thead th {
+  background: var(--paper);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--slate-600);
+}
+
+@media (max-width: 560px) {
+  .na__table {
+    font-size: 0.9rem;
+  }
+
+  .na__table th,
+  .na__table td {
+    padding: 0.7rem 0.6rem;
+  }
+}
+
+.na__table tbody tr:last-child > * {
+  border-block-end: 0;
+}
+
+.na__table tbody th {
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.na__strong {
+  font-weight: 700;
+  color: var(--blue-600);
+}
+
+/* banks, governorates */
+.na__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block: 0.25rem 1.5rem;
+}
+
+.na__chips li {
+  padding: 0.5rem 1rem;
+  border-radius: var(--r-pill);
+  background: var(--blue-100);
+  color: var(--navy-900);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* numbered steps */
+.na__steps {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: na-step;
+}
+
+.na__steps li {
+  position: relative;
+  padding-inline-start: 2.75rem;
+  line-height: 1.7;
+  counter-increment: na-step;
+}
+
+.na__steps li::before {
+  content: counter(na-step);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.05rem;
+  display: grid;
+  place-items: center;
+  inline-size: 1.9rem;
+  block-size: 1.9rem;
+  border-radius: 50%;
+  background: var(--navy-900);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* key facts: dates, phone options */
+.na__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.85rem;
+  margin: 0.25rem 0 1.5rem;
+}
+
+.na__facts > div {
+  padding: 1rem 1.2rem;
+  border-radius: var(--r-lg);
+  background: var(--orange-50);
+  box-shadow: 0 0 0 1px rgb(242 145 17 / 0.25) inset;
+}
+
+.na__facts dt {
+  font-size: 0.88rem;
+  color: var(--slate-600);
+}
+
+.na__facts dd {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+/* action + back */
+.na__act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-block-start: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  padding-block-start: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.na__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--blue-600);
+  text-decoration: none;
+}
+
+.na__back:hover {
+  color: var(--navy-900);
+}
+
+/* the arrow points back */
+.na__back-icon {
+  rotate: 180deg;
+}
+
+/* more news */
+.na__more-title {
+  margin-block: 0 1rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.na__more ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.na-mini {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem;
+  border-radius: var(--r-lg);
+  background: var(--white);
+  color: var(--navy-900);
+  text-decoration: none;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2);
+}
+
+.na-mini--text {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0.85rem 1rem;
+}
+
+.na-mini:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+.na-mini img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  border-radius: var(--r-md);
+}
+
+.na-mini__kind {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.5rem;
+  font-size: 0.78rem;
+  color: var(--orange-ink);
+}
+
+/* a small dot between the type and the date */
+.na-mini__dot {
+  color: var(--slate-400);
+}
+
+.na-mini__title {
+  display: block;
+  margin-block-start: 0.2rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+}

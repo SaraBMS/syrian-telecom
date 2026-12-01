@@ -13,18 +13,39 @@ function Shell() {
   // On route change: go to top (or the hash target) and move focus to <main>
   // so screen-reader and keyboard users land at the new content.
   useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
+    const isFirst = first.current;
+    first.current = false;
     if (hash) {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-      if (el) {
-        el.scrollIntoView();
-        return;
-      }
+      // Pages are loaded on demand, so the target section may not exist yet
+      // when the route changes: keep looking for it for a few seconds.
+      const id = decodeURIComponent(hash.slice(1));
+      let raf = 0;
+      let settle = 0;
+      const started = performance.now();
+      const find = () => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'instant' });
+          // the new page is still settling (images, fonts), which can push the
+          // section down: line it up once more, unless the visitor has scrolled
+          const landed = window.scrollY;
+          settle = window.setTimeout(() => {
+            if (Math.abs(window.scrollY - landed) < 4) el.scrollIntoView({ behavior: 'instant' });
+          }, 700);
+          return;
+        }
+        if (performance.now() - started < 4000) raf = requestAnimationFrame(find);
+      };
+      // a new page opens in place: no smooth scrolling (html has scroll-behavior: smooth)
+      if (!isFirst) window.scrollTo({ top: 0, behavior: 'instant' });
+      find();
+      return () => {
+        cancelAnimationFrame(raf);
+        clearTimeout(settle);
+      };
     }
-    window.scrollTo(0, 0);
+    if (isFirst) return;
+    window.scrollTo({ top: 0, behavior: 'instant' });
     mainRef.current?.focus({ preventScroll: true });
   }, [pathname, hash]);
 

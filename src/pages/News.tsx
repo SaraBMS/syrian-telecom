@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { LLink, useTr } from '../i18n/locale';
 import { PageHero } from '../components/ui';
 import { Icon } from '../components/Icon';
-import { news, newsKinds, type NewsItem } from '../content/news';
+import { news, newsKinds, newsHref, type NewsItem } from '../content/news';
 import { Section, Notice } from '../components/kit';
 import { billIssue, financialCancellations, adslNotice } from '../content/official';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -88,7 +88,7 @@ export default function News() {
           <ul role="list" className="news-list">
             {items.map((n) => (
               <li key={n.id}>
-                <LLink to={n.to} className="news-item">
+                <LLink to={newsHref(n)} className="news-item">
                   <span className="news-item__meta">
                     <span className="news-item__kind">{tr(newsKinds[n.kind])}</span>
                     {n.date && (

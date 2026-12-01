@@ -342,6 +342,10 @@ export const adslNotice: T = L(
 );
 
 /** Area-code changes (تعديل النداء القطري). */
+export const areaCodeIntro: T = L(
+  'ستقوم الشركة السورية للاتصالات بتعديل النداء القطري لبعض المحافظات وفقاً لما يلي:',
+  'Syrian Telecom is changing the area code for some governorates, as follows:',
+);
 export const areaCodeChanges: { governorate: T; from: string; to: string; date: string }[] = [
   { governorate: L('دير الزور', 'Deir ez-Zor'), from: '051', to: '024', date: '2025-10-12' },
   { governorate: L('حمص', 'Homs'), from: '031', to: '012', date: '2025-10-22' },
