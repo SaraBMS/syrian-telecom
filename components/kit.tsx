@@ -544,7 +544,7 @@ const LOCAL_PHOTOS = new Set<string>([]);
 const photoUrl = (src?: string) => {
   if (!src) return undefined;
   const name = src.split('/').pop()!;
-  return LOCAL_PHOTOS.has(name) ? `/official/posts/${name}` : src;
+  return LOCAL_PHOTOS.has(name) ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/official/posts/${name}` : src;
 };
 
 /** A post photo; falls back to a branded backdrop if it can't be loaded. */

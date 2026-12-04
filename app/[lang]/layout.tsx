@@ -22,6 +22,9 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = { themeColor: '#0B1F4D', width: 'device-width', initialScale: 1 };
 
+/** '' normally; '/syrian-telecom' in the GitHub Pages build (next.config.ts) */
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
@@ -33,12 +36,12 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
     robots: preview ? { index: false, follow: false } : undefined,
     icons: {
       icon: [
-        { url: '/brand/favicon.ico', sizes: '48x48' },
-        { url: '/brand/favicon-32.png', type: 'image/png', sizes: '32x32' },
-        { url: '/brand/favicon-16.png', type: 'image/png', sizes: '16x16' },
-        { url: '/brand/icon-192.png', type: 'image/png', sizes: '192x192' },
+        { url: `${base}/brand/favicon.ico`, sizes: '48x48' },
+        { url: `${base}/brand/favicon-32.png`, type: 'image/png', sizes: '32x32' },
+        { url: `${base}/brand/favicon-16.png`, type: 'image/png', sizes: '16x16' },
+        { url: `${base}/brand/icon-192.png`, type: 'image/png', sizes: '192x192' },
       ],
-      apple: '/brand/apple-touch-icon.png',
+      apple: `${base}/brand/apple-touch-icon.png`,
     },
     openGraph: { siteName: SITE_NAME[lang], type: 'website' },
   };

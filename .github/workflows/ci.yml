@@ -3,7 +3,7 @@
 #   e2e    — every screen in Chromium (desktop + mobile), demo mode, axe accessibility
 #   perf   — Lighthouse budgets (performance, accessibility, LCP, CLS, JS size)
 #   docker — the deployable image builds
-# The site runs as a Node server, so it is not published to GitHub Pages.
+# GitHub Pages publishing is in pages.yml (static build of the same site).
 name: CI
 
 on:
