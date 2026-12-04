@@ -1,0 +1,121 @@
+/*
+ * Global stylesheet, imported once by app/[lang]/layout.tsx.
+ *
+ * Tailwind v4 is loaded WITHOUT its preflight reset: base.css already owns the
+ * element defaults, so every existing page renders exactly as before. Tailwind
+ * lives in cascade layers; the hand-written component CSS is unlayered and
+ * therefore wins any conflict. Rule of thumb:
+ *   - existing BEM components (.btn, .field, .hh__*)  → keep their CSS files
+ *   - new UI (toasts, skeletons, new features)        → Tailwind utilities
+ * Both read the same tokens, so `bg-navy` and `var(--navy-900)` never drift.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@import './tokens.css';
+@import './base.css';
+
+/* RTL/LTR variants driven by <html dir> */
+@custom-variant rtl (&:where([dir='rtl'], [dir='rtl'] *));
+@custom-variant ltr (&:where([dir='ltr'], [dir='ltr'] *));
+
+/* ---------- Tokens → Tailwind theme (one source of truth: tokens.css) ---------- */
+@theme inline {
+  --color-navy: var(--navy-900);
+  --color-navy-950: var(--navy-950);
+  --color-navy-800: var(--navy-800);
+  --color-blue: var(--blue-600);
+  --color-blue-500: var(--blue-500);
+  --color-blue-100: var(--blue-100);
+  --color-orange: var(--orange-500);
+  --color-orange-400: var(--orange-400);
+  --color-orange-ink: var(--orange-ink);
+  --color-orange-50: var(--orange-50);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-line: var(--line);
+  --color-sky: var(--sky);
+  --color-slate: var(--slate-600);
+  --color-slate-400: var(--slate-400);
+  --color-ink: var(--ink);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+
+  --font-heading: var(--font-display);
+  --font-text: var(--font-body);
+
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --radius-2xl: var(--r-2xl);
+  --radius-pill: var(--r-pill);
+
+  --shadow-1: var(--shadow-1);
+  --shadow-2: var(--shadow-2);
+  --shadow-3: var(--shadow-3);
+  --shadow-glow: var(--glow-orange);
+
+  --ease-out-soft: var(--ease-out);
+  --ease-in-out-soft: var(--ease-in-out);
+
+  --breakpoint-laptop: 64rem;
+  --breakpoint-desktop: 90rem;
+}
+
+/* ---------- Animation catalog (blueprint §7.1) ---------- */
+@theme {
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-panel-in: panel-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-row-in: row-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; /* stagger with style={{ animationDelay }} */
+  --animate-pulse-ring: pulse-ring 1.5s ease-out infinite;
+  --animate-alert-pulse: alert-pulse 1.6s ease-out infinite;
+  --animate-shake: shake-error 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes panel-in {
+    0% { opacity: 0; transform: translateY(20px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes row-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+  @keyframes alert-pulse {
+    0% { box-shadow: 0 0 0 0 rgb(242 145 17 / 0.55); }
+    70% { box-shadow: 0 0 0 10px rgb(242 145 17 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(242 145 17 / 0); }
+  }
+  @keyframes shake-error {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+}
+
+/* ---------- Semantic utilities (blueprint §5.1) ---------- */
+@utility skeleton {
+  background-image: linear-gradient(90deg, var(--mist), var(--paper), var(--mist));
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+  border-radius: var(--r-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  [class*='animate-'] {
+    animation: none !important;
+  }
+}
