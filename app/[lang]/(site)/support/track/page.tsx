@@ -1,4 +1,4 @@
-import { StaticTrack } from '@/lib/static/StaticPages';
+import { StaticTrack } from '@/lib/static/StaticTrack';
 import { TrackFeature } from '@/features/track';
 import { staticMeta } from '@/lib/seo';
 

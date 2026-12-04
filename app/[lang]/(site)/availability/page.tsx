@@ -1,4 +1,4 @@
-import { StaticAvailability } from '@/lib/static/StaticPages';
+import { StaticAvailability } from '@/lib/static/StaticAvailability';
 import { AvailabilityFeature } from '@/features/availability';
 import { staticMeta } from '@/lib/seo';
 

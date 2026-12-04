@@ -1,4 +1,4 @@
-import { StaticAccount } from '@/lib/static/StaticPages';
+import { StaticAccount } from '@/lib/static/StaticAccount';
 import { AccountFeature } from '@/features/account';
 import { getSessionUser } from '@/lib/server/sessionAuth';
 import { staticMeta } from '@/lib/seo';
