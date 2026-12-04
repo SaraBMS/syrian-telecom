@@ -1,7 +1,16 @@
 node_modules
-dist
-.env.local
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.env
 .DS_Store
 
 # raw export from the official site (source material, not needed to build)
 syriantelecom-pages.json
+
+# tests
+playwright-report
+test-results
+.lighthouseci
