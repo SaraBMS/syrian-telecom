@@ -2,7 +2,10 @@
 
 import type { ReactNode } from 'react';
 import { useTr, type T } from '../i18n/locale';
-import { PageHero, MoreLink, CallLink } from '../components/ui';
+import { PageHero, MoreLink } from '../components/ui';
+import { NumberCard } from '../components/kit';
+import { contact } from '../content/site';
+import { supportLine } from '../content/official';
 import { Icon } from '../components/Icon';
 import './pages.css';
 import './Service.css';
@@ -106,10 +109,13 @@ export default function Faq() {
       />
       <section className="section">
         <div className="wrap split split--sticky">
-          <div className="split__intro">
-            <p className="lede">{tr({ ar: 'لم تجد جوابك؟ خدمة الزبائن على الخط.', en: 'Didn’t find your answer? Customer service is on the line.' })}</p>
-            <CallLink />
-          </div>
+          <aside className="split__intro faq-help" aria-labelledby="faq-help-title">
+            <h2 id="faq-help-title" className="h-card">{tr({ ar: 'لم تجد جوابك؟', en: 'Didn’t find your answer?' })}</h2>
+            <p>{tr({ ar: 'فريقنا جاهز للمساعدة. اختر الرقم المناسب لطلبك.', en: 'Our team is ready to help. Pick the right line for your request.' })}</p>
+            <NumberCard number={contact.hotline} icon="headset" tone="navy" title={tr({ ar: 'خدمة الزبائن', en: 'Customer service' })} body={tr({ ar: 'الاشتراكات والفواتير والاستفسارات.', en: 'Subscriptions, bills and enquiries.' })} />
+            <NumberCard number={supportLine.number} icon="wrench" title={tr({ ar: 'الدعم الفني', en: 'Technical support' })} body={tr(supportLine.hours)} />
+            <MoreLink to="/support/complaint">{tr({ ar: 'قدّم شكوى أو بلّغ عن عطل', en: 'File a complaint or report a fault' })}</MoreLink>
+          </aside>
           <div className="faq-groups">
             {groups.map((g) => (
               <section key={g.title.en} className="faq-group">

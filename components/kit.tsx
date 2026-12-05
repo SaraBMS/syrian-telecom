@@ -3,7 +3,6 @@
 import { Children, isValidElement, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { LLink, useLocale, useTr, type T } from '../i18n/locale';
 import { Icon, type IconName } from './Icon';
-import logoMark from '../assets/web/logo-mark.webp';
 import './kit.css';
 
 /**
@@ -547,25 +546,79 @@ const photoUrl = (src?: string) => {
   return LOCAL_PHOTOS.has(name) ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/official/posts/${name}` : src;
 };
 
-/** A post photo; falls back to a branded backdrop if it can't be loaded. */
-function PostImage({ src: raw, className }: { src?: string; className: string }) {
+/**
+ * Loads a post photo off-screen. The official image server is often
+ * unreachable from outside Syria and then hangs instead of failing, so a photo
+ * that hasn't arrived after a few seconds counts as missing. A missing photo
+ * never leaves an empty box or a logo placeholder: the slot shows the date.
+ */
+const PHOTO_TIMEOUT_MS = 5000;
+function usePhoto(raw?: string) {
   const src = photoUrl(raw);
-  const [failed, setFailed] = useState(false);
+  const [state, setState] = useState<'loading' | 'ok' | 'failed'>(src ? 'loading' : 'failed');
+  useEffect(() => {
+    if (!src) return;
+    const img = new Image();
+    const timer = window.setTimeout(() => setState((s) => (s === 'loading' ? 'failed' : s)), PHOTO_TIMEOUT_MS);
+    img.onload = () => {
+      window.clearTimeout(timer);
+      setState('ok');
+    };
+    img.onerror = () => {
+      window.clearTimeout(timer);
+      setState('failed');
+    };
+    img.src = src;
+    return () => {
+      window.clearTimeout(timer);
+      img.onload = img.onerror = null;
+    };
+  }, [src]);
+  return { src, state };
+}
+
+/** Start column of a post row: the photo with a date tag, or a large date block. */
+function PostMedia({ post }: { post: PostItem }) {
+  const locale = useLocale();
+  const { src, state } = usePhoto(post.image);
+  const photo = state === 'ok' && src;
+  const intl = locale === 'ar' ? 'ar-SY-u-nu-latn' : 'en-GB';
+  const when = post.date ? new Date(`${post.date}T00:00:00Z`) : null;
+  const part = (o: Intl.DateTimeFormatOptions) => (when ? new Intl.DateTimeFormat(intl, { ...o, timeZone: 'UTC' }).format(when) : '');
   return (
-    <span className={`${className} ${!src || failed ? 'is-fallback' : ''}`} aria-hidden="true">
-      {src && !failed ? <img src={src} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} /> : <img className="kx-mark" src={logoMark.src} alt="" />}
-    </span>
+    <div className={`kx-post__media ${photo ? 'has-photo' : ''}`}>
+      {photo && <img src={src} alt="" decoding="async" />}
+      {post.date &&
+        (photo ? (
+          <time className="kx-post__chip" dateTime={post.date}>
+            {formatDate(post.date, locale)}
+          </time>
+        ) : (
+          <time className="kx-post__day" dateTime={post.date}>
+            <b className="num">{part({ day: 'numeric' })}</b>
+            <span>{part({ month: 'long' })}</span>
+            <span className="num">{part({ year: 'numeric' })}</span>
+          </time>
+        ))}
+    </div>
   );
 }
 
+/** Photo at the top of the reader window, only once it has actually loaded. */
+function ReaderPhoto({ src: raw }: { src?: string }) {
+  const { src, state } = usePhoto(raw);
+  if (state === 'failed' || !src) return null;
+  return <span className="kx-reader__media" aria-hidden="true">{state === 'ok' && <img src={src} alt="" decoding="async" />}</span>;
+}
+
 /**
- * Media cards (photo, date, title, two-line excerpt). "Read more" opens the
- * whole post in a glass reader window with previous / next, instead of
- * stretching the card.
+ * News rows (date or photo, title, two-line excerpt), one per line so any
+ * number of posts reads as a tidy list: no half-empty grid rows, no cards
+ * stretched to a neighbour's height. "Read more" opens the whole post in a
+ * glass reader window with previous / next.
  */
 export function PostList({ posts, initial: first = 6 }: { posts: PostItem[]; initial?: number }) {
   const tr = useTr();
-  const locale = useLocale();
   const [open, setOpen] = useState<number | null>(null);
   const top = useRef<HTMLDivElement>(null);
   const sorted = useMemo(() => [...posts].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')), [posts]);
@@ -577,13 +630,8 @@ export function PostList({ posts, initial: first = 6 }: { posts: PostItem[]; ini
           const body = p.body?.filter(Boolean) ?? [];
           const hasMore = body.length > 0;
           return (
-            <li key={k} className={`kx-post ${k === 0 && page === 0 && p.image ? 'kx-post--lead' : ''} ${p.image ? '' : 'kx-post--text'}`} style={{ ['--k' as string]: k }}>
-              {p.image && <PostImage src={p.image} className="kx-post__media" />}
-              {p.date && (
-                <time className="kx-post__date" dateTime={p.date}>
-                  {formatDate(p.date, locale)}
-                </time>
-              )}
+            <li key={`${p.date}-${k}`} className={`kx-post ${p.date || p.image ? '' : 'kx-post--bare'}`} style={{ ['--k' as string]: k }}>
+              {(p.date || p.image) && <PostMedia post={p} />}
               <div className="kx-post__text">
                 <h3 className="kx-post__title">{tr(p.title)}</h3>
                 {hasMore && (
@@ -662,7 +710,7 @@ function PostReader({ posts, index, onIndex, onClose }: { posts: PostItem[]; ind
           <Icon name="close" size={20} />
         </button>
         <div className="kx-reader__scroll">
-          {p.image && <PostImage src={p.image} className="kx-reader__media" />}
+          {p.image && <ReaderPhoto src={p.image} />}
           <div className="kx-reader__content">
             {p.date && (
               <time className="kx-reader__date" dateTime={p.date}>

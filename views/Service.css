@@ -716,21 +716,61 @@
   }
 }
 
+/* side panel: what you can do without an account, as tappable rows */
+.acct-side {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  border-radius: 24px;
+  background: var(--paper);
+}
+
 .acct-list {
   display: grid;
   gap: var(--s-3);
 }
 
-.acct-list li {
+.acct-link {
   display: flex;
   gap: var(--s-3);
-  align-items: flex-start;
-  color: var(--slate-600);
+  align-items: center;
+  padding: var(--s-3) var(--s-4);
+  border-radius: 16px;
+  color: var(--navy-900);
+  text-decoration: none;
+  background: var(--white);
+  box-shadow: 0 0 0 1px rgb(11 31 77 / 0.07);
+  transition: box-shadow 0.25s, transform 0.25s;
 }
 
-.acct-list .icon {
+.acct-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgb(242 145 17 / 0.45), 0 14px 30px -22px rgb(11 31 77 / 0.6);
+}
+
+.acct-link:focus-visible {
+  outline: 2px solid var(--orange-500);
+  outline-offset: 2px;
+}
+
+.acct-link__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
   color: var(--blue-600);
-  margin-block-start: 0.2rem;
+  background: var(--blue-100);
+}
+
+.acct-link__label {
+  flex: 1;
+  font-weight: 500;
+}
+
+.acct-link__go {
+  color: var(--slate-600);
 }
 
 /* ---------- 404 ---------- */
@@ -867,4 +907,15 @@
 .news-link:hover {
   color: var(--blue-600);
   box-shadow: 0 0 0 1px var(--orange-500);
+}
+
+/* FAQ: the help panel beside the questions */
+.faq-help {
+  padding: var(--s-6);
+  border-radius: 24px;
+  background: var(--paper);
+}
+
+.faq-help > p {
+  color: var(--slate-600);
 }

@@ -903,11 +903,10 @@ html[lang='ar'] .kx-sec__title {
   }
 }
 
-/* ---------- posts: media cards ---------- */
+/* ---------- posts: one row per post ---------- */
 .kx-posts {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: 1.1rem;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -916,7 +915,7 @@ html[lang='ar'] .kx-sec__title {
 .kx-post {
   position: relative;
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-columns: 14rem minmax(0, 1fr);
   border-radius: 24px;
   overflow: hidden;
   background: var(--white);
@@ -924,45 +923,35 @@ html[lang='ar'] .kx-sec__title {
   transition: transform 0.5s var(--kx-expo, ease), box-shadow 0.35s;
 }
 
+.kx-post--bare {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .kx-post:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   box-shadow: 0 0 0 1px rgb(242 145 17 / 0.35), 0 28px 50px -30px rgb(11 31 77 / 0.65);
 }
 
-/* newest post leads: wide card, photo beside the text */
-@media (min-width: 900px) {
-  .kx-post--lead {
-    grid-column: span 2;
-    grid-template-rows: none;
-    grid-template-columns: 1.15fr 1fr;
-  }
-
-  .kx-post--lead .kx-post__media {
-    aspect-ratio: auto;
-    min-block-size: 100%;
-  }
-
-  .kx-post--lead .kx-post__title {
-    font-size: 1.35rem;
-  }
-
-  .kx-post--lead .kx-post__excerpt {
-    -webkit-line-clamp: 4;
-  }
-}
-
+/* start column: navy panel holding the photo or the date */
 .kx-post__media,
 .kx-reader__media {
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 10;
   overflow: hidden;
-  color: rgb(255 255 255 / 0.5);
+  color: var(--white);
   background:
     radial-gradient(70% 90% at 80% 10%, rgb(47 99 214 / 0.55), transparent 60%),
     radial-gradient(60% 70% at 10% 100%, rgb(242 145 17 / 0.3), transparent 70%),
     var(--navy-900);
+}
+
+.kx-post__media {
+  min-block-size: 9.5rem;
+}
+
+.kx-reader__media {
+  aspect-ratio: 16 / 10;
 }
 
 .kx-post__media img,
@@ -973,86 +962,121 @@ html[lang='ar'] .kx-sec__title {
   block-size: 100%;
   object-fit: cover;
   transition: transform 1.2s var(--kx-expo, ease);
+  animation: kx-fade 0.5s ease both;
 }
 
 .kx-post:hover .kx-post__media img {
   transform: scale(1.05);
 }
 
-/* a photo that couldn't load: the brand mark on the navy backdrop */
-.kx-post__media img.kx-mark,
-.kx-reader__media img.kx-mark {
-  position: static;
-  inline-size: auto;
-  block-size: 42%;
-  object-fit: contain;
-  opacity: 0.9;
-  padding: 0.6rem;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.92);
-  box-shadow: 0 0 0 6px rgb(255 255 255 / 0.12);
+/* soft fade at the photo's foot so the date tag stays legible */
+.kx-post__media.has-photo::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 45%;
+  background: linear-gradient(180deg, transparent, rgb(6 20 51 / 0.55));
+  pointer-events: none;
 }
 
-/* posts without a published photo: a clean text card, date chip inline */
-.kx-post--text {
-  grid-template-rows: none;
-  align-content: start;
-  border-block-start: 3px solid var(--orange-500);
+/* no photo: a calendar-style date block */
+.kx-post__day {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 1rem;
+  text-align: center;
+  line-height: 1.2;
 }
 
-.kx-post--text .kx-post__date {
-  position: static;
-  justify-self: start;
-  margin: 1.2rem 1.3rem 0;
-  color: var(--orange-ink, #B4500A);
-  background: var(--orange-50, #FFF4E6);
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+.kx-post__day b {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.kx-post__day span {
+  font-size: 0.95rem;
+  color: rgb(255 255 255 / 0.82);
+}
+
+.kx-post__day span:last-child {
+  font-size: 0.82rem;
+  color: var(--orange-400);
+}
+
+/* photo: glass date tag on the photo */
+.kx-post__chip {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 0.75rem;
+  inset-inline-start: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  background: rgb(255 255 255 / 0.9);
 }
 
 .kx-reader__panel:not(:has(.kx-reader__media)) .kx-reader__content {
   padding-block-start: 3.5rem;
 }
 
-/* soft fade at the photo's foot */
-.kx-post__media::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  block-size: 40%;
-  background: linear-gradient(180deg, transparent, rgb(6 20 51 / 0.45));
-  pointer-events: none;
+@keyframes kx-fade {
+  from {
+    opacity: 0;
+  }
 }
 
-/* glass date chip floating on the photo */
-.kx-post__date {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: 0.9rem;
-  inset-inline-start: 0.9rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--navy-900);
-  background: rgb(255 255 255 / 0.85);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7) inset, 0 6px 18px -8px rgb(0 0 0 / 0.5);
-}
+/* phones: photo rows stack (photo on top); date rows keep a slim date column */
+@media (max-width: 640px) {
+  .kx-post {
+    grid-template-columns: 5.75rem minmax(0, 1fr);
+  }
 
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .kx-post__date {
-    background: rgb(255 255 255 / 0.65);
-    -webkit-backdrop-filter: blur(12px) saturate(170%);
-    backdrop-filter: blur(12px) saturate(170%);
+  .kx-post:has(.kx-post__media.has-photo) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kx-post__media.has-photo {
+    aspect-ratio: 16 / 9;
+    min-block-size: 0;
+  }
+
+  .kx-post__media {
+    min-block-size: 0;
+  }
+
+  .kx-post__day {
+    padding: 0.75rem 0.4rem;
+  }
+
+  .kx-post__day b {
+    font-size: 1.9rem;
+  }
+
+  .kx-post__day span {
+    font-size: 0.8rem;
+  }
+
+  .kx-post__day span:last-child {
+    font-size: 0.74rem;
   }
 }
 
 .kx-post__text {
   display: grid;
-  align-content: start;
-  gap: 0.6rem;
-  padding: 1.2rem 1.3rem 1.3rem;
+  align-content: center;
+  gap: 0.5rem;
+  padding: 1.25rem 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .kx-post__text {
+    padding: 1rem 1.1rem;
+  }
 }
 
 .kx-post__title {

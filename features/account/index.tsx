@@ -3,8 +3,8 @@
 import { useEffect, useRef, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
-import { useTr } from '@/i18n/locale';
-import { PageHero, TextField, Button, Notice, NotConnected, MoreLink, RetryNotice } from '@/components/ui';
+import { LLink, useTr } from '@/i18n/locale';
+import { PageHero, TextField, Button, Notice, NotConnected, RetryNotice } from '@/components/ui';
 import { ResultPanel, DemoBadge } from '@/components/ResultPanel';
 import { Icon } from '@/components/Icon';
 import { useToast } from '@/components/Toast';
@@ -18,6 +18,14 @@ import { lazyZodResolver } from '@/hooks/lazyZodResolver';
 import '@/views/pages.css';
 import '@/views/Service.css';
 
+/** What visitors can do without an account, shown beside the sign-in form. */
+const quick = [
+  { to: '/e-services/bill', icon: 'bill', label: { ar: 'الاستعلام عن فاتورتك', en: 'Check your bill' } },
+  { to: '/support/complaint', icon: 'wrench', label: { ar: 'التبليغ عن عطل أو تقديم شكوى', en: 'Report a fault or complaint' } },
+  { to: '/support/track', icon: 'track', label: { ar: 'متابعة طلب برقمه', en: 'Track a request by its number' } },
+  { to: '/availability', icon: 'signal', label: { ar: 'التحقق من توفر الإنترنت', en: 'Check internet availability' } },
+] as const;
+
 /** `user` is read from the session cookie on the server (app/[lang]/account/page.tsx). */
 export function AccountFeature({ user, next }: { user: SessionUser | null; next?: string }) {
   const tr = useTr();
@@ -28,27 +36,22 @@ export function AccountFeature({ user, next }: { user: SessionUser | null; next?
         <div className="wrap acct-wrap">
           <div className="form-panel overlap">{user ? <SignedIn user={user} /> : <SignInForm next={next} />}</div>
 
-          <div className="stack" style={{ ['--stack' as string]: 'var(--s-5)' }}>
+          <aside className="acct-side">
             <h2 className="h-card">{tr({ ar: 'بدون تسجيل دخول، يمكنك:', en: 'Without signing in, you can:' })}</h2>
             <ul role="list" className="acct-list">
-              <li>
-                <Icon name="bill" size={20} />
-                <MoreLink to="/e-services/bill">{tr({ ar: 'الاستعلام عن فاتورتك', en: 'Check your bill' })}</MoreLink>
-              </li>
-              <li>
-                <Icon name="wrench" size={20} />
-                <MoreLink to="/support/complaint">{tr({ ar: 'التبليغ عن عطل أو تقديم شكوى', en: 'Report a fault or complaint' })}</MoreLink>
-              </li>
-              <li>
-                <Icon name="track" size={20} />
-                <MoreLink to="/support/track">{tr({ ar: 'متابعة طلب برقمه', en: 'Track a request by its number' })}</MoreLink>
-              </li>
-              <li>
-                <Icon name="signal" size={20} />
-                <MoreLink to="/availability">{tr({ ar: 'التحقق من توفر الإنترنت', en: 'Check internet availability' })}</MoreLink>
-              </li>
+              {quick.map((q) => (
+                <li key={q.to}>
+                  <LLink to={q.to} className="acct-link">
+                    <span className="acct-link__icon" aria-hidden="true">
+                      <Icon name={q.icon} size={20} />
+                    </span>
+                    <span className="acct-link__label">{tr(q.label)}</span>
+                    <Icon name="chevron" size={16} className="acct-link__go" />
+                  </LLink>
+                </li>
+              ))}
             </ul>
-          </div>
+          </aside>
         </div>
       </section>
     </>
