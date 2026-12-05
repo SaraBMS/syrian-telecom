@@ -55,6 +55,37 @@ so the real normalisers and screens run unchanged.
 | End-to-end | `npm run test:e2e` (Playwright) | every page in AR + EN on desktop and mobile: 200, `lang`/`dir`, no console errors, no horizontal scroll; every state of the six services; 404s; language switch; axe WCAG 2.1 AA |
 | Performance | CI: Lighthouse (`lighthouserc.json`) | performance ≥ 85, accessibility ≥ 95, LCP < 2.5 s, CLS < 0.1, TBT < 300 ms, JS < 300 KB |
 
+### Testing commands
+
+```bash
+# everything quick, before every commit
+npm run check                     # typecheck + lint + unit tests
+
+# one layer at a time
+npm run typecheck                 # TypeScript (generates Next route types first)
+npm run lint                      # ESLint
+npm test                          # unit tests once (Vitest)
+npm run test:watch                # unit tests, re-run on every save
+
+# end-to-end (real browser, desktop + mobile)
+npx playwright install chromium   # first time only
+npm run test:e2e                  # builds, starts a demo-mode server on :3200, runs every test
+
+# end-to-end against a server you already run (faster while working)
+NEXT_PUBLIC_PREVIEW=1 ST_DEMO_MODE=1 npx next dev -p 3124    # terminal 1 (demo mode is needed for the service tests)
+E2E_BASE_URL=http://localhost:3124 npm run test:e2e           # terminal 2
+
+# narrow it down
+npm run test:e2e -- tests/e2e/pages.spec.ts                   # one file
+npm run test:e2e -- --project=mobile                          # one device: desktop | mobile
+npm run test:e2e -- -g "bill inquiry"                         # tests whose name matches
+npm run test:e2e -- --ui                                      # Playwright UI: watch each step
+```
+
+Against `next dev`, the first visit to a page compiles it, so a test can occasionally time out
+when the whole suite runs in parallel. Re-run that one test (`-g "…"`); against `npm run test:e2e`
+(a production build) this does not happen.
+
 CI (`.github/workflows/ci.yml`) runs all of them on every push and pull request.
 When you add a page: add it to `lib/routes.ts` and it is tested automatically.
 When you add a service: add its scenarios to `lib/demo/fixtures.ts` and a block to `tests/e2e/services.spec.ts`.
